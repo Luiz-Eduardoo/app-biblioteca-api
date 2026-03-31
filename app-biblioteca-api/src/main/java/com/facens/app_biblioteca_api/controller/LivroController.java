@@ -16,12 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.facens.app_biblioteca_api.model.Livro;
 import com.facens.app_biblioteca_api.service.LivroService;
 
-@RestController
 
-@RequestMapping
+
+@RestController // É a combinação do Controller com o ReponseBody, indica que a os métodos retornam diretamente no corpo da resposta. Com esse recurso criamos nossa API Resful.
+
+@RequestMapping("/livros") // É utilizado para mapear as URL's para métodos espeficificos
 
 public class LivroController {
-    
     private final LivroService livroService;
     
     public LivroController(LivroService livroService) {
@@ -40,11 +41,11 @@ public class LivroController {
 
     @GetMapping("/{id}")
     public Livro buscaPorId(@PathVariable Long id) {
-        return livroService.buscaPorId(id);
+        return livroService.buscarPorId(id);
     }
-    
+
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED);
+    @ResponseStatus(HttpStatus.CREATED)
     public Livro criarLivro(@RequestBody Livro livro) {
         return livroService.criar(livro);
     }
@@ -53,14 +54,14 @@ public class LivroController {
     public Livro atualizarLivro(@PathVariable Long id, @RequestBody Livro livro) {
         return livroService.atualizar(id, livro);
     }
-    
-    @DeleteMapping
-    @ResponseStatus(HttpStatus.NO_CONTENT);
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removerLivro(@PathVariable Long id) {
-        return livroService.deletarLivro(id);
+        livroService.deletar(id);
     }
 
-    @PutMapping("/{id}/empresta")
+    @PutMapping("/{id}/emprestar")
     public Livro emprestaLivro(@PathVariable Long id) {
         return livroService.emprestar(id);
     }
@@ -70,6 +71,7 @@ public class LivroController {
         return livroService.devolver(id);
     }
 
-}
+
+    
 
 }
